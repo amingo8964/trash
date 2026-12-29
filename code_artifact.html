@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>八個地檢署預算刪凍情形與偵辦政治人物案件彙整</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slatebrand: {
+              50: '#f4f6f9',
+              100: '#e6ebf2',
+              200: '#cdd7e5',
+              700: '#2c3e55',
+              800: '#1e2c3d',
+              900: '#131d29',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 柔和捲軸與細節優化 */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f4f6f9;
+      color: #1e293b;
+    }
+    .tab-btn-active {
+      background-color: #1e2c3d;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(30, 44, 61, 0.2);
+    }
+    .tab-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+    }
+    .tab-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    /* 表格邊框與凍結表頭微調 */
+    .budget-table th,
+    .budget-table td {
+      border: 1px solid #cbd5e1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 頂部專題標頭 -->
+  <header class="bg-slatebrand-900 text-white border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">
+          資料專題彙整
+        </span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-700 text-slate-200">
+          查核期間：2024/05/20 至 2026/12/29
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white mb-3">
+        八個地檢署預算刪凍情形與偵辦政治人物案件彙整
+      </h1>
+      <p class="text-sm sm:text-base text-slate-300 max-w-4xl leading-relaxed">
+        依實際主辦地檢署排列。日期為公開可核實的搜索或起訴日期，必要時標明公布日期。「未查到」指公開來源未見相關紀錄。
+      </p>
+    </div>
+  </header>
+
+  <!-- 主內容區 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <!-- 頂部摘要儀表板 -->
+    <section aria-label="資料摘要統計" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/80">
+        <div class="text-xs font-medium text-slate-500 mb-1">涵蓋地檢署</div>
+        <div class="text-2xl sm:text-3xl font-bold text-slatebrand-800">8 <span class="text-sm font-normal text-slate-500">處</span></div>
+        <div class="text-xs text-slate-400 mt-1">北、桃、竹、彰、橋、雄、東、花</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200/80">
+        <div class="text-xs font-medium text-slate-500 mb-1">預算刪凍提案</div>
+        <div class="text-2xl sm:text-3xl font-bold text-amber-700">14 <span class="text-sm font-normal text-slate-500">項</span></div>
+        <div class="text-xs text-slate-400 mt-1">含保留、改刪凍、主決議、撤案</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-sky-200/80">
+        <div class="text-xs font-medium text-sky-700 mb-1">藍白組案件</div>
+        <div id="stat-bluewhite" class="text-2xl sm:text-3xl font-bold text-sky-700">28 <span class="text-sm font-normal text-slate-500">件</span></div>
+        <div class="text-xs text-slate-400 mt-1">國民黨、民眾黨相關人物</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-200/80">
+        <div class="text-xs font-medium text-emerald-700 mb-1">綠組案件</div>
+        <div id="stat-green" class="text-2xl sm:text-3xl font-bold text-emerald-700">14 <span class="text-sm font-normal text-slate-500">件</span></div>
+        <div class="text-xs text-slate-400 mt-1">另東檢、花檢 2 筆暫未查到</div>
+      </div>
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-purple-200/80 col-span-2 sm:col-span-1">
+        <div class="text-xs font-medium text-purple-700 mb-1">其他／無黨籍</div>
+        <div id="stat-other" class="text-2xl sm:text-3xl font-bold text-purple-700">5 <span class="text-sm font-normal text-slate-500">件</span></div>
+        <div class="text-xs text-slate-400 mt-1">無黨籍、新黨、縣府官員等</div>
+      </div>
+    </section>
+
+    <!-- 三大檢視模式頁籤切換 -->
+    <nav aria-label="檢視模式切換" class="bg-white p-1.5 rounded-xl shadow-sm border border-slate-200 flex flex-col sm:flex-row gap-1.5">
+      <button type="button" id="tab-merged" onclick="switchTab('merged')" class="tab-btn-active flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center justify-center gap-2">
+        <span>依地檢署合併對照</span>
+        <span class="text-xs px-1.5 py-0.5 rounded bg-white/20">8 處</span>
+      </button>
+      <button type="button" id="tab-budget" onclick="switchTab('budget')" class="tab-btn-inactive flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center justify-center gap-2">
+        <span>預算刪凍情形總表</span>
+        <span class="text-xs px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">14 項</span>
+      </button>
+      <button type="button" id="tab-cases" onclick="switchTab('cases')" class="tab-btn-inactive flex-1 py-2.5 px-4 rounded-lg text-sm font-semibold transition-all duration-150 flex items-center justify-center gap-2">
+        <span>政治人物案件總表</span>
+        <span class="text-xs px-1.5 py-0.5 rounded bg-slate-200/80 text-slate-700">49 筆紀錄</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 頁籤一：依地檢署合併對照 ==================== -->
+    <section id="view-merged" class="space-y-5">
+      <!-- 地檢署快速篩選列 -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="text-xs font-semibold text-slate-500 uppercase tracking-wider">選擇地檢署檢視</div>
+          <div id="merged-agency-pills" class="flex flex-wrap gap-2">
+            <!-- JS 動態生成 -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 地檢署合併卡片容器 -->
+      <div id="merged-cards-container" class="space-y-6">
+        <!-- JS 動態生成 -->
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤二：預算刪凍情形總表 ==================== -->
+    <section id="view-budget" class="hidden space-y-5">
+      <!-- 篩選控制列 -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex flex-col md:flex-row gap-4 md:items-center justify-between">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="flex items-center gap-2">
+            <label for="budget-filter-proposer" class="text-xs font-semibold text-slate-600">提案人</label>
+            <select id="budget-filter-proposer" onchange="renderBudgetTable()" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-slatebrand-700 focus:outline-none">
+              <option value="ALL">全部提案人</option>
+              <option value="翁曉玲">翁曉玲</option>
+              <option value="林倩綺">林倩綺</option>
+              <option value="陳昭姿">陳昭姿</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="budget-filter-status" class="text-xs font-semibold text-slate-600">委員會初審現況</label>
+            <select id="budget-filter-status" onchange="renderBudgetTable()" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-sm text-slate-800 focus:border-slatebrand-700 focus:outline-none">
+              <option value="ALL">全部狀態</option>
+              <option value="保留">保留</option>
+              <option value="改刪／改凍">改刪／改凍</option>
+              <option value="改主決議">改主決議</option>
+              <option value="已撤案">已撤案</option>
+            </select>
+          </div>
+        </div>
+        <div id="budget-count-info" class="text-xs text-slate-500 font-medium">
+          顯示 14 項提案
+        </div>
+      </div>
+
+      <!-- 階層合併表格 -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="budget-table w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slatebrand-800 text-white">
+                <th rowspan="2" class="px-4 py-3 font-semibold text-center w-20">單位</th>
+                <th rowspan="2" class="px-4 py-3 font-semibold min-w-[180px]">項目</th>
+                <th rowspan="2" class="px-4 py-3 font-semibold text-right whitespace-nowrap w-28">編列數</th>
+                <th colspan="3" class="px-4 py-2.5 font-semibold text-center bg-slatebrand-700">刪凍狀況</th>
+              </tr>
+              <tr class="bg-slate-100 text-slate-700 text-xs">
+                <th class="px-3 py-2 font-semibold text-center w-24">提案人</th>
+                <th class="px-4 py-2 font-semibold min-w-[180px]">提案內容</th>
+                <th class="px-4 py-2 font-semibold min-w-[160px]">委員會初審現況</th>
+              </tr>
+            </thead>
+            <tbody id="budget-table-body" class="divide-y divide-slate-200">
+              <!-- JS 動態生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤三：政治人物案件總表 ==================== -->
+    <section id="view-cases" class="hidden space-y-5">
+      <!-- 搜尋與篩選列 -->
+      <div class="bg-white rounded-xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <label for="cases-search" class="sr-only">關鍵字搜尋</label>
+            <input type="text" id="cases-search" oninput="renderCasesTable()" placeholder="搜尋人物、案由、最新進度或來源..." class="w-full rounded-lg border border-slate-300 bg-slate-50 pl-9 pr-3 py-2 text-sm text-slate-800 placeholder-slate-400 focus:border-slatebrand-700 focus:bg-white focus:outline-none" />
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 11A6 6 0 105 11a6 6 0 0012 0z" />
+            </svg>
+          </div>
+          <div class="md:col-span-3">
+            <select id="cases-filter-agency" onchange="renderCasesTable()" class="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 text-sm text-slate-800 focus:border-slatebrand-700 focus:outline-none">
+              <option value="ALL">全部地檢署（8處）</option>
+              <option value="北檢">北檢</option>
+              <option value="桃檢">桃檢</option>
+              <option value="竹檢">竹檢</option>
+              <option value="彰檢">彰檢</option>
+              <option value="橋檢">橋檢</option>
+              <option value="雄檢">雄檢</option>
+              <option value="東檢">東檢</option>
+              <option value="花檢">花檢</option>
+            </select>
+          </div>
+          <div class="md:col-span-4 flex flex-wrap gap-1.5 items-center">
+            <button type="button" onclick="setCasesGroupFilter('ALL')" data-group-btn="ALL" class="cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slatebrand-800 text-white transition">全部</button>
+            <button type="button" onclick="setCasesGroupFilter('藍白組')" data-group-btn="藍白組" class="cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-sky-50 hover:text-sky-700 transition">藍白組</button>
+            <button type="button" onclick="setCasesGroupFilter('綠組')" data-group-btn="綠組" class="cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition">綠組</button>
+            <button type="button" onclick="setCasesGroupFilter('其他／無黨籍')" data-group-btn="其他／無黨籍" class="cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-purple-50 hover:text-purple-700 transition">其他／無黨籍</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-500 pt-1 border-t border-slate-100">
+          <span id="cases-count-info">共顯示 49 筆紀錄</span>
+          <button type="button" onclick="resetCasesFilters()" class="text-sky-700 hover:underline font-medium">重設篩選條件</button>
+        </div>
+      </div>
+
+      <!-- 案件總表 -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="bg-slatebrand-800 text-white text-xs uppercase tracking-wider">
+                <th class="px-3 py-3 font-semibold whitespace-nowrap">地檢署</th>
+                <th class="px-3 py-3 font-semibold whitespace-nowrap">陣營</th>
+                <th class="px-4 py-3 font-semibold min-w-[170px]">人物與身分</th>
+                <th class="px-4 py-3 font-semibold min-w-[200px]">案由</th>
+                <th class="px-3 py-3 font-semibold min-w-[130px]">搜索日期</th>
+                <th class="px-3 py-3 font-semibold min-w-[130px]">起訴日期</th>
+                <th class="px-4 py-3 font-semibold min-w-[220px]">最新公開進度</th>
+                <th class="px-4 py-3 font-semibold min-w-[180px]">新聞／官方來源</th>
+              </tr>
+            </thead>
+            <tbody id="cases-table-body" class="divide-y divide-slate-200">
+              <!-- JS 動態生成 -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 其他容易混列的案件（管轄說明） -->
+      <div class="bg-amber-50/70 rounded-xl p-5 border border-amber-200/90 shadow-sm">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-200 text-amber-900 text-xs font-bold">註</span>
+          <h3 class="text-base font-bold text-slate-800">其他容易混列的案件（管轄說明）</h3>
+        </div>
+        <ul id="other-jurisdiction-list" class="space-y-2 text-sm text-slate-700 list-disc list-inside">
+          <!-- JS 動態生成 -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 頁尾說明 -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs text-slate-500">
+      <div>資料來源：各地檢署預算刪凍情形整理、八個地檢署偵辦政治人物案件彙整（查核期間：2024/05/20 至 2026/12/29）</div>
+      <div>本頁面僅供公開資訊彙整與交叉檢索使用</div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. 原始資料定義（完整收錄，逐筆核對）
+    // =========================================================================
+
+    const AGENCIES = ['北檢', '桃檢', '竹檢', '彰檢', '橋檢', '雄檢', '東檢', '花檢'];
+
+    const BUDGET_DATA = [
+      { agency: '北檢', item: '業務費／首長特別費', budget: '16.8萬', proposer: '翁曉玲', proposal: '刪16.8萬（全數刪）', status: '保留', statusType: '保留' },
+      { agency: '北檢', item: '業務費／新建檢察大樓費用', budget: '5億5623萬', proposer: '翁曉玲', proposal: '凍5億5623萬（全數凍）', status: '保留', statusType: '保留' },
+      { agency: '桃檢', item: '業務費／一般行政', budget: '5388.7萬', proposer: '翁曉玲', proposal: '刪538.8萬', status: '保留', statusType: '保留' },
+      { agency: '桃檢', item: '業務費／檢察業務', budget: '9197.7萬', proposer: '翁曉玲', proposal: '刪919.7萬', status: '保留', statusType: '保留' },
+      { agency: '竹檢', item: '業務費／一般行政', budget: '2667.5萬', proposer: '翁曉玲', proposal: '刪265萬、凍265萬', status: '改刪25萬、凍50萬', statusType: '改刪／改凍' },
+      { agency: '竹檢', item: '業務費／檢察業務', budget: '3901.3萬', proposer: '翁曉玲', proposal: '刪250萬', status: '改刪35萬', statusType: '改刪／改凍' },
+      { agency: '彰檢', item: '業務費／一般行政', budget: '4027.9萬', proposer: '翁曉玲', proposal: '刪401.5萬', status: '保留', statusType: '保留' },
+      { agency: '彰檢', item: '業務費／檢察業務', budget: '5192.4萬', proposer: '翁曉玲', proposal: '刪259.6萬、凍519.2萬', status: '保留', statusType: '保留' },
+      { agency: '橋檢', item: '業務費／檢察業務', budget: '4709.9萬', proposer: '林倩綺', proposal: '凍50萬', status: '改主決議', statusType: '改主決議' },
+      { agency: '雄檢', item: '業務費／檢察業務', budget: '6935.6萬', proposer: '陳昭姿', proposal: '刪2000萬、凍1000萬', status: '已撤案', statusType: '已撤案' },
+      { agency: '東檢', item: '業務費／一般行政', budget: '2178.1萬', proposer: '翁曉玲', proposal: '刪217.8萬', status: '改刪17萬', statusType: '改刪／改凍' },
+      { agency: '東檢', item: '業務費／檢察業務', budget: '1538.2萬', proposer: '翁曉玲', proposal: '凍153.8萬', status: '改凍10萬', statusType: '改刪／改凍' },
+      { agency: '花檢', item: '業務費／一般行政', budget: '1266.3萬', proposer: '翁曉玲', proposal: '刪126.6萬', status: '改刪15萬', statusType: '改刪／改凍' },
+      { agency: '花檢', item: '業務費／檢察業務', budget: '2062.5萬', proposer: '翁曉玲', proposal: '凍200萬', status: '改刪20萬', statusType: '改刪／改凍' }
+    ];
+
+    const CASES_DATA = [
+      // 一、藍白組（28筆）
+      { agency: '北檢', group: '藍白組', person: '柯文哲（民眾黨）、應曉薇（國民黨）', summary: '京華城容積獎勵案。柯另涉政治獻金等案。', searchDate: '2024/08/14（政治獻金相關處所）；2024/08/30（柯住處）', indictDate: '2024/12/26', progress: '柯一審判17年，應一審判15年6月。兩人均進入二審。', sources: '中央社・偵辦大事記、中央社・柯案二審、中央社・應案二審' },
+      { agency: '北檢', group: '藍白組', person: '陳重文（案發時為國民黨籍北市議員）', summary: '台智光案，涉利用職權圖利。', searchDate: '2024/03/14', indictDate: '2024/07/19', progress: '一審依不同罪名分別判刑，已進入二審。', sources: '中央社・搜索、中央社・起訴、東森・審理進度' },
+      { agency: '北檢', group: '藍白組', person: '陳重文（同上）', summary: '北市動物園排遺委外標案涉圖利。', searchDate: '已報導搜索，日期未明', indictDate: '未查到起訴', progress: '2026/03/30 以被告身分應訊，20萬元交保。', sources: '太報・傳喚交保、知新聞・搜索' },
+      { agency: '北檢', group: '藍白組', person: '黃呂錦茹、賴苡任等（國民黨黨務及罷免案相關人員）', summary: '罷免吳思瑤、吳沛憶提議書涉偽造。', searchDate: '2025/04/14、04/17', indictDate: '2025/06/16', progress: '起訴5人，另18人緩起訴、9人不起訴。', sources: '中央社・起訴大事記' },
+      { agency: '北檢', group: '藍白組', person: '鄭天財（國民黨立委）', summary: '涉收受業者賄賂、洗錢。', searchDate: '2024/08/27', indictDate: '2025/12/24', progress: '檢方指涉賄款711萬元，求刑10年以上。公開報導顯示已進入法院審理。', sources: '中央社・搜索、中央社・起訴、自由・審理進度' },
+      { agency: '北檢', group: '藍白組', person: '陳玉珍、謝龍介、王鴻薇、廖偉翔、邱鎮軍、黃健豪、黃仁（國民黨立委）', summary: '立法院議場肢體衝突，涉傷害、強制或過失傷害等。', searchDate: '未查到搜索', indictDate: '2026/02/12', progress: '北檢起訴7名國民黨立委及3名民進黨立委。', sources: '公視・起訴、東森・起訴日期' },
+      { agency: '北檢', group: '藍白組', person: '林國成（民眾黨前立委）', summary: '造勢場合涉公然侮辱。', searchDate: '未查到搜索', indictDate: '2026/02/12', progress: '2026/05/05 一審判拘役20日。林國成公開表示放棄上訴。', sources: 'TVBS・起訴、中央社・宣判、華視・放棄上訴' },
+      { agency: '北檢', group: '藍白組', person: '陳雪生（國民黨立委）', summary: '涉詐領助理費、收受廠商提供助理等不正利益。', searchDate: '2026/08/24、09/03', indictDate: '未查到起訴', progress: '雄檢移轉管轄後由北檢搜索。陳於8月以200萬元交保，9月再搜索約談。', sources: '中央社・搜索交保、中央社・第二波搜索' },
+      { agency: '北檢', group: '藍白組', person: '傅崐萁（國民黨立委）', summary: '競選小物案，涉反滲透法等。', searchDate: '2025/03/14（李姓被告居所）', indictDate: '未查到傅本人遭起訴', progress: '北檢赴花蓮搜索。律師涉藏匿李姓被告，另案起訴。', sources: '中央社・搜索、中央社・衍生案件' },
+      { agency: '北檢', group: '藍白組', person: '黃國昌（民眾黨主席）', summary: '立院播放疑似偵訊錄音、跟拍爭議。', searchDate: '未查到搜索', indictDate: '未查到起訴', progress: '錄音案於2026/03/03 以他字案被告身分應訊後請回。2026/06/25 再赴北檢，就涉反滲透法、國安法案件應訊。', sources: '中央社・錄音案、聯合・跟拍爭議' },
+      { agency: '北檢', group: '藍白組', person: '鄭正鈐（國民黨立委）', summary: '遭告發涉中資及洩漏政府資料。', searchDate: '未查到本案搜索', indictDate: '未查到起訴', progress: '2025/06 北檢、高檢署分案列他字案被告。2026/12/28 搜索為新北檢主辦的採購另案。', sources: '中央社・分案、中央社・新北檢另案' },
+      { agency: '北檢', group: '藍白組', person: '徐巧芯（國民黨立委）', summary: '涉披露外交文件。', searchDate: '未查到搜索', indictDate: '未查到起訴', progress: '2026 年公開報導指北檢就外交文件洩密案列被告偵辦。', sources: '聯合・列被告、自由・案件進度' },
+      { agency: '桃檢', group: '藍白組', person: '林昭賢（國民黨桃園市議員候選人）', summary: '贈送床墊、乳膠枕涉賄選。', searchDate: '2026/10/07', indictDate: '2026/11/17', progress: '桃檢起訴4人，對林昭賢求刑5年。', sources: '知新聞・搜索、中央社・起訴' },
+      { agency: '桃檢', group: '藍白組', person: '林明義（國民黨桃園市議員候選人）', summary: '涉以寺廟經費招待里長赴澎湖旅遊。', searchDate: '2026/10/28', indictDate: '未查到起訴', progress: '檢方聲押，法院裁定16萬元交保。', sources: '太報・搜索、台視・交保' },
+      { agency: '竹檢', group: '藍白組', person: '楊文科（國民黨新竹縣長）', summary: '竹北豐采520天坑案涉圖利。', searchDate: '2024/02/29', indictDate: '2024/07/17', progress: '2026/07/13 一審無罪，竹檢於08/07 上訴。', sources: 'TVBS・搜索、中央社・起訴、中央社・上訴' },
+      { agency: '竹檢', group: '藍白組', person: '范國威（國民黨竹東鎮長候選人）', summary: '涉以公款補助免費餐會賄選。', searchDate: '2026/11/12', indictDate: '未查到起訴', progress: '搜索13處，范國威訊後以20萬元交保。', sources: '中央社・搜索交保、鏡週刊・姓名黨籍' },
+      { agency: '竹檢', group: '藍白組', person: '高虹安（分案時為民眾黨籍新竹市長）', summary: '住宅、都更等遭告發案件。', searchDate: '未查到搜索', indictDate: '未查到起訴', progress: '竹檢2024/07/26 證實相關5件他字案仍在偵辦。立委助理費案為北檢2023年起訴的另案。', sources: '中央社・竹檢偵辦、中央社・北檢助理費案' },
+      { agency: '彰檢', group: '藍白組', person: '謝典霖（國民黨彰化縣議長）、鄭汝芬（前立委）等', summary: '議會餐敘涉賄、詐取公款。', searchDate: '2026/09/16（首波）', indictDate: '未查到起訴', progress: '謝典霖羈押、鄭汝芬100萬元交保。法院12/16 仍載明謝為偵查中被告。', sources: 'TVBS・首波搜索、TVBS・押保結果、中央社・12月進度' },
+      { agency: '彰檢', group: '藍白組', person: '黃漢皇（國民黨線西鄉長當選人）', summary: '涉贈送生吐司賄選。', searchDate: '未查到搜索日期', indictDate: '未查到起訴', progress: '2026/11 中旬羈押禁見，12/25 仍在押、未能就職。', sources: '中央社・收押、聯合・12月進度' },
+      { agency: '橋檢', group: '藍白組', person: '宋麗華（國民黨屏東縣議員）', summary: '涉詐欺、洗錢。', searchDate: '2026/08/12', indictDate: '未查到起訴', progress: '橋檢聲押，橋頭地院08/13 裁定300萬元交保。', sources: '中央社・搜索交保' },
+      { agency: '橋檢', group: '藍白組', person: '黃紹庭（國民黨前高雄市議員）', summary: '涉招待選民赴中國旅遊，疑違反反滲透法及選罷法。', searchDate: '2026/11/23', indictDate: '未查到起訴', progress: '2026/11/24 以60萬元交保。', sources: '公視・搜索交保' },
+      { agency: '雄檢', group: '藍白組', person: '黃紹庭（國民黨高雄市議員）', summary: '詐領助理費案。', searchDate: '2024/09/26', indictDate: '2024/11/28', progress: '2026年判刑2年、緩刑5年、褫奪公權3年確定。', sources: '中央社・搜索、中央社・起訴、中央社・判決確定' },
+      { agency: '東檢', group: '藍白組', person: '王姷力（國民黨台東縣議員）', summary: '涉虛聘人頭助理、詐領助理費。', searchDate: '2026/04/22', indictDate: '2026/06/16 公布起訴', progress: '檢方起訴5人，聲請沒收約469萬元。', sources: '中央社・4月約談、聯合・公布起訴、華視・起訴' },
+      { agency: '東檢', group: '藍白組', person: '吳秀華（國民黨台東縣長當選人）、吳俊立（前縣長）', summary: '東映渡假村農路拓寬涉圖利。', searchDate: '2026/10/20（全案一波搜索）', indictDate: '未查到起訴', progress: '吳俊立以500萬元交保。吳秀華2026/12/04 以他字案被告身分應訊，無保請回。', sources: '太報・搜索、台視・吳俊立交保、中央社・吳秀華應訊' },
+      { agency: '東檢', group: '藍白組', person: '黃建賓（國民黨立委）', summary: '罷免期間餐會遭告發涉賄。', searchDate: '未查到搜索', indictDate: '不起訴', progress: '東檢2026年認定罪嫌不足，作出不起訴處分。', sources: '聯合・不起訴' },
+      { agency: '花檢', group: '藍白組', person: '王玫瑰、胡智民（均獲國民黨推薦）', summary: '秀林鄉長夫妻涉餐會、禮金賄選及挪用公益善款。', searchDate: '2026/09/08', indictDate: '2026/11/06', progress: '兩人起訴移審後，法院裁定續押。', sources: '中央社・搜索羈押、中央社・起訴、中央社・續押' },
+      { agency: '花檢', group: '藍白組', person: '吳東昇（國民黨花蓮縣議員）', summary: '營養午餐招標疑案。', searchDate: '2026/05/12', indictDate: '未查到起訴', progress: '檢方搜索縣府教育處等處，吳東昇以30萬元交保。', sources: '中央社・搜索交保' },
+      { agency: '花檢', group: '藍白組', person: '蕭文龍（國民黨鳳林鎮長當選人）', summary: '涉光電開發弊案。', searchDate: '2026/10/21', indictDate: '未查到起訴', progress: '遭羈押禁見，12月延押獲准，未能於12/25 宣誓就職。', sources: '公視・搜索、中央社・聲押、蕃新聞・12月進度' },
+
+      // 二、綠組（16筆紀錄，含2筆暫未查到）
+      { agency: '北檢', group: '綠組', person: '陳歐珀（民進黨前立委）', summary: '涉收受物流業者賄賂及詐領助理費。', searchDate: '2025/06/03', indictDate: '2025/08/28', progress: '2026/04/14 一審判16年。', sources: '中央社・搜索、中央社・起訴、中央社・一審' },
+      { agency: '北檢', group: '綠組', person: '蔡沐霖（民進黨前青年部主任、曾參選立委）', summary: '對黨工涉強制罪。', searchDate: '未查到搜索', indictDate: '2024/12', progress: '2026/04 一審判1年2月。2026/08/21 二審就刑度改判8月、緩刑2年。', sources: '媒體・起訴月份、中央社・一審、高院・二審' },
+      { agency: '北檢', group: '綠組', person: '柯建銘、林楚茵、林淑芬（民進黨立委）', summary: '立法院議場肢體衝突，涉傷害等罪。', searchDate: '未查到搜索', indictDate: '2026/02/12', progress: '與藍白組所列7名國民黨立委為同案。', sources: '公視・起訴、東森・起訴日期' },
+      { agency: '北檢', group: '綠組', person: '朱政騏（民進黨北市議員初選勝出者、前立委助理）', summary: '涉刺探、傳送立院密件。', searchDate: '未查到搜索', indictDate: '2026/04/02', progress: '北檢依國安法起訴，求刑5年以上。民進黨北市黨部隨後開除其黨籍。朱於7月出庭。', sources: '中央社・起訴、台灣英文新聞・黨紀、中央社・出庭' },
+      { agency: '北檢', group: '綠組', person: '卓榮泰（行政院長）', summary: '因不副署相關法案遭告發涉瀆職。', searchDate: '未查到搜索', indictDate: '未查到起訴', progress: '2026/12/08 北檢證實分案偵辦。', sources: '中央社・分案、公視・案由' },
+      { agency: '桃檢', group: '綠組', person: '鄭文燦（民進黨前桃園市長）', summary: '華亞科技園區土地擴大開發涉收賄。', searchDate: '2024/07/29（鄭住處）', indictDate: '2024/08/27', progress: '桃檢求刑12年。桃園地院2026/12/08 續行證人詰問。', sources: '壹電視・搜索日期、中央社・起訴、壹蘋・12月庭訊' },
+      { agency: '桃檢', group: '綠組', person: '張肇良（民進黨桃園市議員）', summary: '龍潭違建涉關說、圖利。', searchDate: '2024/07/17', indictDate: '2024/11/13 公布起訴', progress: '桃檢求刑10年，移審後以200萬元交保。', sources: '華視・搜索、華視・起訴、中央社・移審' },
+      { agency: '桃檢', group: '綠組', person: '張肇良（同上）', summary: '另涉收賄施壓官員放水農地違建。', searchDate: '2026/06/09', indictDate: '2026/09/30', progress: '桃檢起訴6人，張移審後遭羈押，案件由國民法官審理。', sources: '聯合・搜索、中央社・起訴、中央社・移審' },
+      { agency: '竹檢', group: '綠組', person: 'Laling Yumin（民進黨新竹縣議員候選人）', summary: '免費餐會涉賄選。', searchDate: '2026/11/18', indictDate: '2026/11/27 公布起訴', progress: '檢方起訴候選人、樁腳及選民共8人。', sources: '中央社・搜索、聯合・起訴、中選會・推薦政黨' },
+      { agency: '竹檢', group: '綠組', person: '何建樺（民進黨新竹縣議員）', summary: '贈送湯鍋涉賄選。', searchDate: '2026/11/12', indictDate: '未查到起訴', progress: '檢方諭知10萬元交保並限制住居。何建樺否認授權發放。', sources: '中央社・搜索交保、鏡週刊・日期及回應' },
+      { agency: '竹檢', group: '綠組', person: '林智堅（民進黨前新竹市長）', summary: '新竹市立棒球場工程案。', searchDate: '未查到對本人搜索', indictDate: '不起訴確定', progress: '竹檢於2026/08 作不起訴處分，高檢署10/02 駁回再議。', sources: '中央社・不起訴、中央社・再議駁回' },
+      { agency: '彰檢', group: '綠組', person: '江熊一楓（民進黨前彰化縣議員）', summary: '詐領公費助理補助費案。', searchDate: '未查到搜索日期', indictDate: '2026/03/26', progress: '2025/12/24 聲押獲准。2026/10/14 一審判4年6月。', sources: '中央社・收押、中央社・起訴、彰化地院・一審' },
+      { agency: '橋檢', group: '綠組', person: '陳明澤（民進黨高雄市議員）', summary: '綠能、土方工程涉索賄及收賄。', searchDate: '2026/07/30', indictDate: '2026/11/18（11/19 公布）', progress: '檢方依貪污等罪嫌起訴3人，同案含無黨籍市議員陳善慧。', sources: '中央社・搜索聲押、中央社・起訴' },
+      { agency: '雄檢', group: '綠組', person: '林岱樺（民進黨立委）', summary: '涉詐領助理費、背信及侵占政治獻金。', searchDate: '2025/02/20', indictDate: '2025/06/23；2026/09/09 追加起訴', progress: '助理費等案已起訴，另就涉嫌侵占政治獻金約1,379萬元追加起訴。', sources: '中央社・搜索、中央社・起訴、中央社・追加起訴' },
+      { agency: '東檢', group: '綠組', person: '暫未查到符合條件的綠營案例', summary: '東映農路案曾約談7名縣議員，當次公開身分為證人。', searchDate: '—', indictDate: '—', progress: '部分地方選舉查賄公告僅提供姓氏，政黨身分無法核實。', sources: '中央社・證人約談、中央社・查賄進度', isNote: true },
+      { agency: '花檢', group: '綠組', person: '暫未查到符合條件的綠營案例', summary: '民進黨縣議員張美慧因罷免投票返鄉專車遭告發。', searchDate: '未查到搜索', indictDate: '未查到起訴', progress: '公開資料可確認2025/07/17 告發，未查到花檢證實分案或以被告身分傳訊。', sources: '中央社・告發', isNote: true },
+
+      // 三、附錄：其他黨籍、無黨籍（5筆）
+      { agency: '北檢', group: '其他／無黨籍', person: '高金素梅（無黨籍立委）', summary: '涉詐領助理費及違規輸入快篩。', searchDate: '2026/02/10', indictDate: '2026/06/08', progress: '北檢起訴後，高金素梅於10月出庭否認犯行。另涉國安案由高檢署於11/06 起訴。', sources: '中央社・搜索、中央社・起訴、中央社・出庭、中央社・高檢署另案' },
+      { agency: '北檢', group: '其他／無黨籍', person: '侯漢廷（新黨北市議員）', summary: '涉在總統大選期間散布不實介選指控。', searchDate: '未查到搜索', indictDate: '2026/08/21', progress: '北檢依違反選罷法起訴。', sources: '中央社・起訴' },
+      { agency: '桃檢', group: '其他／無黨籍', person: '佀廣洋（原獲國民黨提名，以無黨籍登記）', summary: '涉藉協助爭取垃圾子母車等方式賄選。', searchDate: '2026/10/29', indictDate: '未查到起訴', progress: '桃檢搜索5處。佀廣洋12萬元交保，並發聲明否認賄選。', sources: '中央社・搜索、中央社・聲明、中選會・登記身分' },
+      { agency: '彰檢', group: '其他／無黨籍', person: '詹木根（無黨籍彰化縣議員、前永靖鄉長）', summary: '永靖光電招租弊案。', searchDate: '2024/10/04', indictDate: '2025/01/16', progress: '起訴後，2026/09/30 一審判13年（10/01 公布）。', sources: '公視・搜索、公視・起訴、彰化地院・一審' },
+      { agency: '花檢', group: '其他／無黨籍', person: '明良臻等3名縣府官員', summary: '罷免傅崐萁期間涉登門查對提議人個資。', searchDate: '2025/03/25（縣府等處）', indictDate: '2025/05/14', progress: '花檢起訴3名官員。傅崐萁競選小物案由北檢主辦。', sources: '中央社・搜索、中央社・起訴、中央社・北檢案' }
+    ];
+
+    const OTHER_JURISDICTION_NOTES = [
+      { text: '周曉芸涉反滲透法案、鄭正鈐2026/12/28遭搜索的採購案均由新北檢主辦。', source: '聯合・周曉芸案、中央社・鄭正鈐案' },
+      { text: '林世宗涉餐會賄選案與陳重文涉北投農會賄選案由士林檢主辦。', source: '中央社・林世宗案、中央社・陳重文農會案' },
+      { text: '盧縣一、許宇甄涉罷免伍麗華提議書案，跨縣市搜索並起訴的主辦機關為屏東檢。', source: '中央社・跨縣市搜索、中央社・起訴' },
+      { text: '郭麗華涉郭台銘連署案於2025年有一審判決，桃檢對她的起訴在2023年12月。', source: '中央社・一審' }
+    ];
+
+    // =========================================================================
+    // 2. 狀態管理與輔助樣式函式
+    // =========================================================================
+    let currentTab = 'merged';
+    let selectedMergedAgency = 'ALL';
+    const agencyCardGroupFilter = {}; // 記錄每個地檢署卡片內的陣營篩選狀態
+    AGENCIES.forEach(a => agencyCardGroupFilter[a] = 'ALL');
+    let casesGroupFilter = 'ALL';
+
+    function getGroupBadge(group) {
+      if (group === '藍白組') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-100 text-sky-800 border border-sky-200 whitespace-nowrap">藍白組</span>';
+      }
+      if (group === '綠組') {
+        return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200 whitespace-nowrap">綠組</span>';
+      }
+      return '<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-purple-100 text-purple-800 border border-purple-200 whitespace-nowrap">其他／無黨籍</span>';
+    }
+
+    function getBudgetStatusBadge(status, statusType) {
+      if (statusType === '保留') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">${status}</span>`;
+      }
+      if (statusType === '改刪／改凍') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800 border border-rose-200">${status}</span>`;
+      }
+      if (statusType === '改主決議') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 border border-indigo-200">${status}</span>`;
+      }
+      if (statusType === '已撤案') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-700 border border-slate-300">${status}</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${status}</span>`;
+    }
+
+    function formatSources(sourcesStr) {
+      if (!sourcesStr) return '—';
+      return sourcesStr.split('、').map(s =>
+        `<span class="inline-block bg-slate-100 text-slate-600 text-[11px] px-1.5 py-0.5 rounded mr-1 mb-1 border border-slate-200/80">${s.trim()}</span>`
+      ).join('');
+    }
+
+    // =========================================================================
+    // 3. 頁籤切換邏輯
+    // =========================================================================
+    function switchTab(tab) {
+      currentTab = tab;
+      ['merged', 'budget', 'cases'].forEach(t => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          viewEl.classList.remove('hidden');
+          btnEl.classList.remove('tab-btn-inactive');
+          btnEl.classList.add('tab-btn-active');
+        } else {
+          viewEl.classList.add('hidden');
+          btnEl.classList.remove('tab-btn-active');
+          btnEl.classList.add('tab-btn-inactive');
+        }
+      });
+    }
+
+    // =========================================================================
+    // 4. 頁籤一：依地檢署合併對照
+    // =========================================================================
+    function renderMergedPills() {
+      const container = document.getElementById('merged-agency-pills');
+      const allActive = selectedMergedAgency === 'ALL';
+      let html = `
+        <button type="button" onclick="selectMergedAgency('ALL')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${allActive ? 'bg-slatebrand-800 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+          全部顯示（8處）
+        </button>
+      `;
+      AGENCIES.forEach(agency => {
+        const isActive = selectedMergedAgency === agency;
+        const caseCount = CASES_DATA.filter(c => c.agency === agency && !c.isNote).length;
+        html += `
+          <button type="button" onclick="selectMergedAgency('${agency}')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isActive ? 'bg-slatebrand-800 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+            ${agency} <span class="opacity-75 font-normal">(${caseCount})</span>
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function selectMergedAgency(agency) {
+      selectedMergedAgency = agency;
+      renderMergedPills();
+      renderMergedCards();
+    }
+
+    function setCardGroupFilter(agency, group) {
+      agencyCardGroupFilter[agency] = group;
+      renderMergedCards();
+    }
+
+    function renderMergedCards() {
+      const container = document.getElementById('merged-cards-container');
+      const targetAgencies = selectedMergedAgency === 'ALL' ? AGENCIES : [selectedMergedAgency];
+
+      container.innerHTML = targetAgencies.map(agency => {
+        const budgets = BUDGET_DATA.filter(b => b.agency === agency);
+        const allAgencyCases = CASES_DATA.filter(c => c.agency === agency);
+        const currentFilter = agencyCardGroupFilter[agency] || 'ALL';
+        const filteredCases = currentFilter === 'ALL'
+          ? allAgencyCases
+          : allAgencyCases.filter(c => c.group === currentFilter);
+
+        const countBW = allAgencyCases.filter(c => c.group === '藍白組').length;
+        const countGreen = allAgencyCases.filter(c => c.group === '綠組' && !c.isNote).length;
+        const countOther = allAgencyCases.filter(c => c.group === '其他／無黨籍').length;
+
+        // 區塊 A：預算刪凍情形
+        const budgetRowsHtml = budgets.map(b => `
+          <tr class="hover:bg-slate-50/80 transition">
+            <td class="px-3 py-2.5 font-medium text-slate-800">${b.item}</td>
+            <td class="px-3 py-2.5 text-right font-semibold text-slate-700 whitespace-nowrap">${b.budget}</td>
+            <td class="px-3 py-2.5 text-center whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">${b.proposer}</span>
+            </td>
+            <td class="px-3 py-2.5 text-slate-700">${b.proposal}</td>
+            <td class="px-3 py-2.5 whitespace-nowrap">${getBudgetStatusBadge(b.status, b.statusType)}</td>
+          </tr>
+        `).join('');
+
+        // 區塊 B：偵辦案件清單
+        const casesHtml = filteredCases.length === 0
+          ? `<div class="text-center py-6 text-sm text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">此篩選條件下無對應紀錄</div>`
+          : filteredCases.map(c => `
+            <div class="p-4 rounded-xl border ${c.isNote ? 'bg-slate-50 border-slate-200 border-dashed' : 'bg-white border-slate-200/90 hover:border-slate-300'} transition">
+              <div class="flex flex-wrap items-start justify-between gap-2 mb-2">
+                <div class="flex flex-wrap items-center gap-2">
+                  ${getGroupBadge(c.group)}
+                  <h4 class="font-bold text-slate-900 text-sm sm:text-base">${c.person}</h4>
+                </div>
+                <div class="flex flex-wrap gap-1.5 text-xs">
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600"><strong class="text-slate-700">搜索：</strong>${c.searchDate}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600"><strong class="text-slate-700">起訴：</strong>${c.indictDate}</span>
+                </div>
+              </div>
+              <p class="text-sm text-slate-700 mb-2"><span class="font-semibold text-slate-800">案由：</span>${c.summary}</p>
+              <p class="text-sm text-slate-600 mb-2.5 leading-relaxed"><span class="font-semibold text-slate-800">最新進度：</span>${c.progress}</p>
+              <div class="flex flex-wrap items-center gap-1 pt-2 border-t border-slate-100">
+                <span class="text-[11px] font-semibold text-slate-400 mr-1">來源：</span>
+                ${formatSources(c.sources)}
+              </div>
+            </div>
+          `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- 卡片標頭 -->
+            <div class="bg-slatebrand-800 text-white px-5 py-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center justify-center px-3 py-1 rounded-lg bg-white/15 text-white font-bold text-lg tracking-wide">${agency}</span>
+                <span class="text-xs sm:text-sm text-slate-300">預算提案 ${budgets.length} 項 ｜ 偵辦紀錄：藍白組 ${countBW}、綠組 ${countGreen}、其他 ${countOther}</span>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-6">
+              <!-- 區塊 A：預算刪凍情形 -->
+              <div>
+                <div class="flex items-center gap-2 mb-3">
+                  <span class="w-1.5 h-5 rounded-full bg-amber-500"></span>
+                  <h3 class="text-base font-bold text-slate-800">區塊 A：預算刪凍情形</h3>
+                </div>
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                  <table class="w-full text-sm text-left border-collapse">
+                    <thead>
+                      <tr class="bg-slate-100 text-slate-600 text-xs">
+                        <th class="px-3 py-2.5 font-semibold">項目</th>
+                        <th class="px-3 py-2.5 font-semibold text-right">編列數</th>
+                        <th class="px-3 py-2.5 font-semibold text-center">提案人</th>
+                        <th class="px-3 py-2.5 font-semibold">提案內容</th>
+                        <th class="px-3 py-2.5 font-semibold">委員會初審現況</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200">
+                      ${budgetRowsHtml}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- 區塊 B：偵辦政治人物案件 -->
+              <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-1.5 h-5 rounded-full bg-sky-600"></span>
+                    <h3 class="text-base font-bold text-slate-800">區塊 B：偵辦政治人物案件</h3>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${['ALL', '藍白組', '綠組', '其他／無黨籍'].map(g => {
+                      const label = g === 'ALL' ? '全部' : g;
+                      const active = currentFilter === g;
+                      return `<button type="button" onclick="setCardGroupFilter('${agency}', '${g}')" class="px-2.5 py-1 rounded-md text-xs font-semibold transition ${active ? 'bg-slatebrand-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${label}</button>`;
+                    }).join('')}
+                  </div>
+                </div>
+                <div class="grid grid-cols-1 gap-3">
+                  ${casesHtml}
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. 頁籤二：預算刪凍情形總表（階層合併儲存格）
+    // =========================================================================
+    function renderBudgetTable() {
+      const proposerFilter = document.getElementById('budget-filter-proposer').value;
+      const statusFilter = document.getElementById('budget-filter-status').value;
+
+      const filtered = BUDGET_DATA.filter(b => {
+        const matchProposer = proposerFilter === 'ALL' || b.proposer === proposerFilter;
+        const matchStatus = statusFilter === 'ALL' || b.statusType === statusFilter;
+        return matchProposer && matchStatus;
+      });
+
+      document.getElementById('budget-count-info').textContent = `顯示 ${filtered.length} / ${BUDGET_DATA.length} 項提案`;
+
+      const tbody = document.getElementById('budget-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">無符合篩選條件的預算提案</td></tr>`;
+        return;
+      }
+
+      // 依單位分組以計算 rowspan
+      const grouped = [];
+      filtered.forEach(row => {
+        let last = grouped[grouped.length - 1];
+        if (!last || last.agency !== row.agency) {
+          grouped.push({ agency: row.agency, rows: [row] });
+        } else {
+          last.rows.push(row);
+        }
+      });
+
+      let html = '';
+      grouped.forEach(group => {
+        group.rows.forEach((row, idx) => {
+          html += `<tr class="hover:bg-slate-50/80 transition">`;
+          if (idx === 0) {
+            html += `<td rowspan="${group.rows.length}" class="px-4 py-3 text-center font-bold text-slatebrand-800 bg-slate-50/70 align-middle">${group.agency}</td>`;
+          }
+          html += `
+            <td class="px-4 py-3 font-medium text-slate-800">${row.item}</td>
+            <td class="px-4 py-3 text-right font-semibold text-slate-700 whitespace-nowrap">${row.budget}</td>
+            <td class="px-3 py-3 text-center whitespace-nowrap">
+              <span class="inline-block px-2 py-0.5 rounded bg-slate-100 text-slate-700 text-xs font-medium">${row.proposer}</span>
+            </td>
+            <td class="px-4 py-3 text-slate-700">${row.proposal}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${getBudgetStatusBadge(row.status, row.statusType)}</td>
+          </tr>`;
+        });
+      });
+
+      tbody.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 6. 頁籤三：政治人物案件總表
+    // =========================================================================
+    function setCasesGroupFilter(group) {
+      casesGroupFilter = group;
+      document.querySelectorAll('.cases-group-btn').forEach(btn => {
+        const val = btn.getAttribute('data-group-btn');
+        if (val === group) {
+          btn.className = 'cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slatebrand-800 text-white transition';
+        } else {
+          btn.className = 'cases-group-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+        }
+      });
+      renderCasesTable();
+    }
+
+    function resetCasesFilters() {
+      document.getElementById('cases-search').value = '';
+      document.getElementById('cases-filter-agency').value = 'ALL';
+      setCasesGroupFilter('ALL');
+    }
+
+    function renderCasesTable() {
+      const keyword = document.getElementById('cases-search').value.trim().toLowerCase();
+      const agencyFilter = document.getElementById('cases-filter-agency').value;
+
+      const filtered = CASES_DATA.filter(c => {
+        const matchAgency = agencyFilter === 'ALL' || c.agency === agencyFilter;
+        const matchGroup = casesGroupFilter === 'ALL' || c.group === casesGroupFilter;
+        const matchKeyword = !keyword || [c.agency, c.person, c.summary, c.progress, c.sources, c.searchDate, c.indictDate]
+          .some(field => (field || '').toLowerCase().includes(keyword));
+        return matchAgency && matchGroup && matchKeyword;
+      });
+
+      document.getElementById('cases-count-info').textContent = `共顯示 ${filtered.length} / ${CASES_DATA.length} 筆紀錄`;
+
+      const tbody = document.getElementById('cases-table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-10 text-center text-slate-400">找不到符合條件的案件紀錄，請嘗試調整關鍵字或篩選條件。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(c => `
+        <tr class="${c.isNote ? 'bg-slate-50/80 text-slate-500' : 'hover:bg-slate-50/70'} transition align-top">
+          <td class="px-3 py-3 font-bold text-slatebrand-800 whitespace-nowrap">${c.agency}</td>
+          <td class="px-3 py-3 whitespace-nowrap">${getGroupBadge(c.group)}</td>
+          <td class="px-4 py-3 font-semibold text-slate-900">${c.person}</td>
+          <td class="px-4 py-3 text-slate-700">${c.summary}</td>
+          <td class="px-3 py-3 text-xs text-slate-600">${c.searchDate}</td>
+          <td class="px-3 py-3 text-xs text-slate-600">${c.indictDate}</td>
+          <td class="px-4 py-3 text-slate-700 leading-relaxed">${c.progress}</td>
+          <td class="px-4 py-3">${formatSources(c.sources)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderOtherJurisdictionNotes() {
+      const list = document.getElementById('other-jurisdiction-list');
+      list.innerHTML = OTHER_JURISDICTION_NOTES.map(n => `
+        <li class="leading-relaxed">
+          <span>${n.text}</span>
+          <span class="inline-block ml-1 text-xs text-amber-800/80">（${n.source}）</span>
+        </li>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 7. 初始化
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMergedPills();
+      renderMergedCards();
+      renderBudgetTable();
+      renderCasesTable();
+      renderOtherJurisdictionNotes();
+    });
+  </script>
+</body>
+</html>
